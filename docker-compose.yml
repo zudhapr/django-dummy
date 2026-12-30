@@ -5,3 +5,17 @@ services:
     restart: unless-stopped
     ports:
       - "8000:8000"
+    networks:
+      - traefik_default
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=traefik_default"
+      - "traefik.http.routers.django-api.rule=Host(`zudha.my.id`)"
+      - "traefik.http.routers.django-api.entrypoints=websecure"
+      - "traefik.http.routers.django-api.tls=true"
+      - "traefik.http.routers.django-api.tls.certresolver=letsencrypt"
+      - "traefik.http.services.django-api.loadbalancer.server.port=8000"
+
+networks:
+  traefik_default:
+    external: true
